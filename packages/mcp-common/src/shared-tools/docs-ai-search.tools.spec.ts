@@ -123,6 +123,9 @@ Create a KV namespace.
 		registerDocsTools({ registerTool, env: { DOCS_AI_SEARCH: instance } } as any)
 
 		const docsTool = registeredTools.get('search_cloudflare_documentation')
+		expect(docsTool?.options.inputSchema.shape.query.description).toBe(
+			'Natural-language search query for Cloudflare documentation'
+		)
 		expect(docsTool?.options.outputSchema).toBeDefined()
 		expect(docsTool?.options.outputSchema.shape.results).toBeDefined()
 

@@ -50,7 +50,7 @@ export function registerDocsTools<Env extends RequiredEnv>(context: McpRegistrat
 		Results are returned as semantically similar chunks to the query.
 		`,
 			inputSchema: z.object({
-				query: z.string(),
+				query: z.string().describe('Natural-language search query for Cloudflare documentation'),
 			}),
 			outputSchema: z.object({
 				results: z.array(
